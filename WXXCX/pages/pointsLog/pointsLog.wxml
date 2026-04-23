@@ -1,0 +1,30 @@
+<view class="container">
+  <view class="card" wx:for="{{logList}}" wx:key="id">
+    <view class="log-header flex-between">
+      <!-- 显示操作人名称（替换原有admin_id） -->
+      <text class="admin-id">操作人：{{item.userName}}</text>
+      <!-- 显示操作时间 -->
+      <text class="time text-muted">{{item.time}}</text>
+    </view>
+    <view class="log-content">
+      <view class="log-item">
+        <text class="label">目标用户：</text>
+        <text>{{item.targetUser}}</text>
+      </view>
+      <view class="log-item">
+        <text class="label">积分变动：</text>
+        <text class="{{item.operate=='增加积分' ? 'text-success' : 'text-danger'}}">
+          {{item.operate=='增加积分' ? '+' : '-'}}{{item.points}}
+        </text>
+      </view>
+      <view class="log-item">
+        <text class="label">操作类型：</text>
+        <text>{{item.operate}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-box" wx:if="{{logList.length === 0}}">
+    <text class="text-muted">暂无操作记录</text>
+  </view>
+</view>

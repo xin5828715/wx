@@ -1,0 +1,54 @@
+<view class="container">
+  <view class="top-bar">
+    <text class="my-points">我的积分：{{myPoints}}</text>
+    <view class="btn-small" bindtap="toUserList" wx:if="{{role !== 'user'}}">去审批积分</view>
+  </view>
+
+  <view class="card" wx:for="{{goodsList}}" wx:key="id">
+    <view class="goods-img-box">
+      <image class="goods-img" src="{{item.imgPath}}" mode="aspectFill"></image>
+    </view>
+    <view class="goods-info">
+      <view class="goods-name">{{item.name}}</view>
+      <view class="goods-points">兑换需：<text class="points-num">{{item.points}}</text>积分</view>
+      <view class="goods-limit">限购：{{item.limit > 0 ? item.limit + '次' : '不限'}}</view>
+    </view>
+    <view class="btn exchange-btn" bindtap="exchangeGoods" data-id="{{item.id}}" disabled="{{myPoints < item.points}}">
+      {{myPoints < item.points ? '积分不足' : '立即兑换'}}
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{role !== 'user'}}">
+    <view class="goods-name">商品管理（管理员）</view>
+    <input class="admin-input" placeholder="商品名称" value="{{form.name}}" data-key="name" bindinput="inputForm" />
+    <input class="admin-input" placeholder="兑换积分" type="number" value="{{form.points}}" data-key="points" bindinput="inputForm" />
+    <input class="admin-input" placeholder="限购次数(0=不限)" type="number" value="{{form.limit}}" data-key="limit" bindinput="inputForm" />
+    <view class="btn-small choose-btn" bindtap="chooseGoodsImage">选择本地商品图片</view>
+    <image wx:if="{{form.imgPath}}" class="preview" src="{{form.imgPath}}" mode="aspectFill"></image>
+    <view class="btn exchange-btn" bindtap="addGoods">上架商品</view>
+  </view>
+
+  <view class="card" wx:if="{{role !== 'user'}}">
+    <view class="goods-name">商品上下架与配置</view>
+    <view class="admin-row" wx:for="{{goodsList}}" wx:key="id">
+      <text>{{item.name}}</text>
+      <input class="mini-input" type="number" value="{{item.points}}" data-id="{{item.id}}" data-key="points" bindblur="updateGoodsConfig" />
+      <input class="mini-input" type="number" value="{{item.limit}}" data-id="{{item.id}}" data-key="limit" bindblur="updateGoodsConfig" />
+      <view class="btn-small" bindtap="toggleGoodsStatus" data-id="{{item.id}}">{{item.stockStatus === 'on' ? '下架' : '上架'}}</view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{role !== 'user'}}">
+    <view class="goods-name">广告轮播配置</view>
+    <picker mode="selector" range="{{goodsList}}" range-key="name" bindchange="bindAdGoods">
+      <view class="picker">选择轮播商品</view>
+    </picker>
+    <view class="btn-small choose-btn" bindtap="chooseAdImage">选择本地广告图</view>
+    <image wx:if="{{adImage}}" class="preview" src="{{adImage}}" mode="aspectFill"></image>
+    <view class="btn exchange-btn" bindtap="addAd">加入广告轮播</view>
+    <view class="admin-row" wx:for="{{adList}}" wx:key="goodsId">
+      <text>{{item.title}}</text>
+      <view class="btn-small" bindtap="removeAd" data-id="{{item.goodsId}}">移除</view>
+    </view>
+  </view>
+</view>

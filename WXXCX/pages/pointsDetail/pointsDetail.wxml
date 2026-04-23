@@ -1,0 +1,13 @@
+<view class="card">
+  <view class="list-item" style="font-weight: bold; color: #1677ff;">
+    <view style="width: 20%;">类型</view>
+    <view style="width: 20%;">积分</view>
+    <view style="flex: 1;">时间</view>
+  </view>
+  <view class="list-item" wx:for="{{pointsList}}" wx:key="id">
+    <view style="width: 20%; color: {{item.type=='增加'?'#00b42a':'#f53f3f'}};">{{item.type}}</view>
+    <view style="width: 20%;">{{item.points}}</view>
+    <view style="flex: 1;">{{item.time}}</view>
+  </view>
+  <view class="empty-tip" wx:if="{{pointsList.length==0}}">暂无积分明细</view>
+</view>

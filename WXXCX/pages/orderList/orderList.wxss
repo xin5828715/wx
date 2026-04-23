@@ -1,0 +1,40 @@
+/* orderList.wxss */
+.order-header {
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  margin-bottom: 20rpx;
+}
+
+.order-no {
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.order-status {
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.order-content {
+  align-items: center;
+}
+
+.goods-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.goods-name {
+  font-size: 32rpx;
+  margin-bottom: 8rpx;
+}
+
+.use-points {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.empty-box {
+  text-align: center;
+  padding: 150rpx 0;
+}

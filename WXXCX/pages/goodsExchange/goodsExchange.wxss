@@ -1,0 +1,123 @@
+.container {
+  padding: 20rpx 30rpx;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  margin-bottom: 20rpx;
+}
+
+.my-points {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.btn-small {
+  padding: 10rpx 20rpx;
+  background: #f5f5f5;
+  color: #1677ff;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+}
+
+.card {
+  background: white;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.goods-img-box {
+  width: 100%;
+  height: 400rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+}
+
+.goods-img {
+  width: 100%;
+  height: 100%;
+}
+
+.goods-info {
+  margin-bottom: 30rpx;
+}
+
+.goods-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.goods-points {
+  font-size: 30rpx;
+  color: #666;
+}
+
+.points-num {
+  color: #f53f3f;
+  font-weight: bold;
+  font-size: 32rpx;
+}
+
+.exchange-btn {
+  width: 100%;
+  margin: 0;
+  background: linear-gradient(90deg, #1677ff, #4096ff);
+}
+
+.exchange-btn[disabled] {
+  background: #ccc;
+}
+
+.goods-limit {
+  font-size: 24rpx;
+  color: #888;
+}
+
+.admin-input {
+  border: 1rpx solid #ececec;
+  border-radius: 8rpx;
+  padding: 16rpx;
+  margin: 10rpx 0;
+}
+
+.choose-btn {
+  display: inline-block;
+  margin-bottom: 12rpx;
+}
+
+.preview {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 8rpx;
+  margin-bottom: 12rpx;
+}
+
+.admin-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 14rpx;
+}
+
+.mini-input {
+  width: 110rpx;
+  border: 1rpx solid #ececec;
+  border-radius: 8rpx;
+  padding: 6rpx 8rpx;
+}
+
+.picker {
+  background: #f7f8fa;
+  border-radius: 8rpx;
+  padding: 18rpx;
+  margin: 12rpx 0;
+}

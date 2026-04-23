@@ -1,0 +1,12 @@
+<view class="container">
+  <view class="card" wx:for="{{list}}" wx:key="id">
+    <view>管理员：{{item.admin.name}}</view>
+    <view>目标用户：{{item.targetUser.name}}（{{item.targetUser.phone}}）</view>
+    <view>操作：{{item.type}} {{item.points}} 积分</view>
+    <view>提交时间：{{item.submitTime}}</view>
+    <view>状态：{{item.status==='pending'?'待审批':(item.status==='approved'?'已通过':'已驳回')}}</view>
+    <view class="btn" bindtap="approve" data-id="{{item.id}}" wx:if="{{item.status==='pending'}}">通过</view>
+    <view class="btn" bindtap="reject" data-id="{{item.id}}" wx:if="{{item.status==='pending'}}">驳回</view>
+  </view>
+  <view class="empty-tip" wx:if="{{list.length===0}}">暂无审批申请</view>
+</view>

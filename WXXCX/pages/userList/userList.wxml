@@ -1,0 +1,29 @@
+<view class="container">
+  <view class="card" wx:if="{{role==='admin'}}">
+    说明：管理员提交后需要总管理员审批才会生效
+  </view>
+  <view class="card" wx:for="{{userList}}" wx:key="id">
+    <view class="user-header">
+      <view class="user-avatar">
+        <text class="avatar-text">{{item.name.charAt(0)}}</text>
+      </view>
+      <view class="user-info">
+        <view class="user-name">{{item.name}}</view>
+        <view class="user-phone">{{item.phone}}</view>
+        <view class="user-points">当前积分：<text class="points-num">{{item.points}}</text></view>
+      </view>
+    </view>
+
+    <view class="points-operation">
+      <input 
+        type="number" 
+        placeholder="请输入积分值" 
+        bindinput="inputPoints" 
+        data-id="{{item.id}}"
+        class="points-input"
+      />
+      <view class="btn add-btn" bindtap="addPoints" data-id="{{item.id}}">增加</view>
+      <view class="btn reduce-btn" bindtap="reducePoints" data-id="{{item.id}}">减少</view>
+    </view>
+  </view>
+</view>

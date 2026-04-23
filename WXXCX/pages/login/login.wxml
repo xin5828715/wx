@@ -1,0 +1,18 @@
+<view class="container">
+  <view class="title">会员积分管理系统</view>
+  <view class="login-card">
+    <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+      <image wx:if="{{loginForm.avatarUrl}}" class="avatar-img" src="{{loginForm.avatarUrl}}"></image>
+      <text wx:else class="avatar-placeholder">选头像</text>
+    </button>
+    <input
+      class="nickname-input"
+      type="nickname"
+      placeholder="请输入微信昵称"
+      value="{{loginForm.nickName}}"
+      bindinput="onNickNameInput"
+    />
+  </view>
+  <view class="btn" bindtap="userLogin">用户登录</view>
+  <view class="btn" bindtap="activateRole">激活管理员/总管理员</view>
+</view>

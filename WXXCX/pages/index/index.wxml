@@ -1,0 +1,28 @@
+<view class="container">
+  <view class="hero">
+    <view class="hero-title">积分商城</view>
+    <view class="hero-sub">签到攒积分，兑换心仪好物</view>
+  </view>
+
+  <view class="card" wx:if="{{adList.length}}">
+    <swiper autoplay circular indicator-dots class="ad-swiper">
+      <block wx:for="{{adList}}" wx:key="goodsId">
+        <swiper-item>
+          <view class="ad-item" bindtap="tapAd" data-id="{{item.goodsId}}">
+            <image class="ad-image" src="{{item.image}}" mode="aspectFill"></image>
+            <view class="ad-title">{{item.title}}</view>
+          </view>
+        </swiper-item>
+      </block>
+    </swiper>
+  </view>
+
+  <view class="welcome">
+    欢迎 {{displayName}} 回来！
+  </view>
+  <view class="card">
+    <view class="btn" bindtap="toOrderList">查看订单列表</view>
+    <view class="btn" bindtap="toPointsDetail">查看积分明细</view>
+    <view class="btn" bindtap="toGoodsExchange">商品兑换</view>
+  </view>
+</view>

@@ -1,0 +1,7 @@
+.container {
+  padding: 20rpx 30rpx;
+}
+
+.card view {
+  margin: 8rpx 0;
+}

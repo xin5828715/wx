@@ -1,0 +1,28 @@
+.log-header {
+  padding-bottom: 15rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  margin-bottom: 15rpx;
+}
+
+.admin-id {
+  font-size: 30rpx;
+  font-weight: bold;
+}
+
+.time {
+  font-size: 26rpx;
+}
+
+.log-item {
+  padding: 10rpx 0;
+  font-size: 28rpx;
+}
+
+.label {
+  color: #666666;
+}
+
+.empty-box {
+  text-align: center;
+  padding: 150rpx 0;
+}

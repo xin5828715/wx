@@ -1,0 +1,81 @@
+/* 全局重置 */
+page {
+  background: linear-gradient(180deg, #f4f8ff 0%, #f8f9fb 40%, #f5f7fa 100%);
+  font-size: 32rpx;
+  color: #333;
+}
+
+/* 按钮通用样式 */
+.btn {
+  background: linear-gradient(90deg, #1677ff, #3b82f6);
+  color: white;
+  border-radius: 14rpx;
+  text-align: center;
+  line-height: 88rpx;
+  font-size: 32rpx;
+  margin: 20rpx 0;
+  box-shadow: 0 8rpx 20rpx rgba(22, 119, 255, 0.22);
+}
+
+.btn:active {
+  opacity: 0.8;
+  transform: scale(0.98);
+}
+
+/* 卡片容器 */
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin: 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(15, 23, 42, 0.06);
+  border: 1rpx solid #eef2ff;
+}
+
+/* 表单输入框 */
+.input-item {
+  border-bottom: 1rpx solid #eee;
+  padding: 20rpx 0;
+  display: flex;
+  align-items: center;
+}
+
+.input-item label {
+  width: 160rpx;
+  color: #666;
+}
+
+.input-item input {
+  flex: 1;
+  font-size: 32rpx;
+}
+
+/* 列表项 */
+.list-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.list-item .avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+
+/* 空数据提示 */
+.empty-tip {
+  text-align: center;
+  color: #999;
+  padding: 100rpx 0;
+  font-size: 28rpx;
+}
+
+.btn-ghost-danger {
+  background: #fff5f5;
+  color: #e5484d;
+  border: 1rpx solid #ffd1d1;
+  box-shadow: none;
+}
